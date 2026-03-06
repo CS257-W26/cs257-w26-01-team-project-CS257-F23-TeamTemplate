@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}About • {{ project }}{% endblock %}
+
+{% block content %}
+  <header class="page-header">
+    <h1>About this site</h1>
+    <p class="lead">
+      A Flask website for exploring two climate indicators by country and year.
+    </p>
+  </header>
+
+  <section class="grid" aria-label="Project notes">
+    <article class="card">
+      <h2 class="h3">Data sources</h2>
+      <h3>Annual change in forest area</h3>
+      <p>
+        Food and Agriculture Organization of the United Nations (2025) – with major
+        processing by Our World in Data. “Annual change in forest area” [dataset].
+        Food and Agriculture Organization of the United Nations, “Global Forest
+        Resources Assessment 2025” [original data].
+      </p>
+      <p class="small muted">
+        Source: Food and Agriculture Organization of the United Nations (2025) –
+        with major processing by Our World in Data.
+      </p>
+      <p>
+        <a href="https://ourworldindata.org/deforestation">Deforestation and Forest Loss</a><br />
+        <a href="https://ourworldindata.org/grapher/deforestation-share-forest-area.csv">Dataset link</a>
+        (accessed on Jan 10, 2026)
+      </p>
+
+      <h3>CO₂ emissions per capita</h3>
+      <p>
+        Global Carbon Budget (2025); Population based on various sources (2024) –
+        with major processing by Our World in Data. “CO₂ emissions per capita”
+        [dataset]. Global Carbon Project, “Global Carbon Budget v15”; Various
+        sources, “Population” [original data]. Retrieved January 10, 2026 from
+        <a href="https://archive.ourworldindata.org/20251204-133459/grapher/co-emissions-per-capita.html">the archived dataset page</a>.
+      </p>
+      <p>
+        <a href="https://ourworldindata.org/co2-and-greenhouse-gas-emissions">CO₂ and Greenhouse Gas Emissions</a>
+      </p>
+      <p class="small muted">
+        Hannah Ritchie, Pablo Rosado, and Max Roser (2023) - “CO₂ and Greenhouse
+        Gas Emissions” Published online at OurWorldinData.org. Retrieved January
+        13, 2026.
+      </p>
+    </article>
+
+    <article class="card">
+      <h2 class="h3">How to use</h2>
+      <p>
+        Start on the homepage, choose a country and year, then view the dashboard.
+        The dashboard also includes a year-by-year table so you can scan trends quickly.
+      </p>
+    </article>
+  </section>
+
+  <section class="card">
+    <h2 class="h3">Coverage</h2>
+    <p>
+      The database currently includes {{ entities|length }} countries and {{ years|length }}
+      years where both metrics are available.
+    </p>
+  </section>
+{% endblock %}

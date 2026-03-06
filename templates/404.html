@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Not found • {{ project }}{% endblock %}
+
+{% block content %}
+  <header class="page-header">
+    <h1>Page not found</h1>
+    <p class="lead">We couldn't find <code>{{ path }}</code>.</p>
+  </header>
+
+  <section class="card">
+    <h2 class="h3">Where to go next</h2>
+    <ul>
+      <li><a href="{{ url_for('homepage') }}">Return to the homepage</a></li>
+      <li><a href="{{ url_for('country_page') }}">Open the dashboard</a></li>
+      <li><a href="{{ url_for('about_page') }}">Read about this project</a></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="h3">How to use the site</h2>
+    <p>
+      Use the homepage form to pick a country and year. You can also open the dashboard
+      directly by using query parameters like <code>?entity=Country&amp;year=YYYY</code>.
+    </p>
+    {% if example %}
+      <p class="small muted">Example:</p>
+      <p><a href="{{ example }}">{{ example }}</a></p>
+    {% endif %}
+  </section>
+{% endblock %}
